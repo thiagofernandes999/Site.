@@ -183,7 +183,15 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 .btn{font-family:var(--display)}
 .hero .btn{padding:14px 24px;font-size:15px;font-weight:600}
 .hero-foto{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--soft);box-shadow:0 30px 60px -30px rgba(20,17,15,.35)}
-.mais-wrap{text-align:center;margin:28px 0 8px}.mais-wrap .btn{padding:14px 28px;font-weight:600}
+.mais-wrap{text-align:center;margin:28px 0 8px}
+.mais-wrap.on{position:relative;margin-top:-150px;padding-top:110px;background:linear-gradient(to bottom,transparent,var(--bg) 62%);pointer-events:none}
+.mais-wrap .btn{pointer-events:auto;padding:16px 30px;font-size:16px;font-weight:600;gap:10px}
+.mais-wrap .btn svg{animation:desce 1.4s ease-in-out infinite}
+.mais-wrap .conta{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(201,164,106,.75)}70%{box-shadow:0 0 0 16px rgba(201,164,106,0)}100%{box-shadow:0 0 0 0 rgba(201,164,106,0)}}
+@keyframes desce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.mais-wrap .btn.pulsa{animation:pulsa 1.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.mais-wrap .btn.pulsa,.mais-wrap .btn svg{animation:none}}
 .hero-foto img{width:100%;height:100%;object-fit:cover;display:block}
 .strip{background:var(--navy);color:#EDE7DD}
 .strip .in{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
@@ -464,7 +472,9 @@ function render(){
       <div class="tags"><span class="tag ${/dourado/i.test(g.cor)?'dourado':''}">${esc(g.cor)}</span>${g.itens.map(x=>x.medida?`<span class="tag">${esc(x.medida)}</span>`:'').join('')}</div>
       <div class="foot"><div class="vp">${precoGrupo(g)}</div><button class="add ${n?'tem':''}" type="button" data-g="${i}" aria-label="Adicionar ao carrinho">${n?n+'×':'+'}</button></div></div></div>`; }).join('')
     : '<div class="empty">Nenhuma joia com esse filtro.</div>';
-  $('#maisWrap').innerHTML = vis.length>lim ? `<button class="btn" id="mais" type="button">Ver mais joias (${vis.length-lim})</button>` : '';
+  const resta = vis.length - lim, mw = $('#maisWrap');
+  mw.classList.toggle('on', resta > 0);
+  mw.innerHTML = resta > 0 ? `<button class="btn dark ${lim===12?'pulsa':''}" id="mais" type="button">Ver mais ${Math.min(resta,12)} joias<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="conta">Mostrando ${lim} de ${vis.length} modelos</span>` : '';
   const q = cart.reduce((a,c)=>a+c.q,0);
   $('#cartBar').hidden = !q; $('#cartQtd').textContent = q+(q===1?' joia':' joias'); $('#cartTot').textContent = brl(total());
 }
