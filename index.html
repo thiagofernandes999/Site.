@@ -126,6 +126,14 @@ dialog.pj{width:min(900px,calc(100% - 32px));border:0;border-radius:18px;overflo
 .pj-preco{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:.02em}
 .pj-preco s{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);margin-right:8px}
 .pj-preco .off{display:inline-block;margin-left:8px;font-size:10.5px;letter-spacing:.12em;border:1px solid currentColor;border-radius:3px;padding:2px 6px;vertical-align:3px}
+.furos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.furos-img{border:0;padding:0;background:#fff;border-radius:20px;overflow:hidden;cursor:zoom-in;box-shadow:0 24px 50px -30px rgba(20,17,15,.35)}
+.furos-img img{width:100%;height:auto;display:block}
+@media (max-width:760px){ .furos{grid-template-columns:1fr;gap:28px} }
+.pj-mapa{border:0;background:none;padding:0;margin:-4px 0 0;font:inherit;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+dialog.mapa{width:min(760px,calc(100% - 24px));border:0;background:#fff}
+dialog.mapa img{width:100%;height:auto;display:block}
+dialog.mapa .pj-x{top:10px;right:10px}
 .pj-desc{margin:-4px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
 .pj-lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .pj-meds{display:flex;flex-wrap:wrap;gap:8px}
@@ -353,7 +361,7 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 <div class="topbar" id="topbar" hidden></div>
 <nav class="nav" aria-label="Principal"><div class="nav-in">
   <a class="logo" href="#topo"><b>Thiago <i>Gabriel</i></b><span>Body Piercer · Lajeado/RS</span></a>
-  <div class="nav-links"><a class="lk" href="#trabalhos">Trabalhos</a><a class="lk" href="#joias">Joias</a><a class="lk" href="#sobre">Sobre</a><a class="lk" href="#duvidas">Dúvidas</a><a class="btn dark" href="#como">Agendar</a></div>
+  <div class="nav-links"><a class="lk" href="#trabalhos">Trabalhos</a><a class="lk" href="#joias">Joias</a><a class="lk" href="#furos">Furos</a><a class="lk" href="#sobre">Sobre</a><a class="lk" href="#duvidas">Dúvidas</a><a class="btn dark" href="#como">Agendar</a></div>
 </div></nav>
 <header class="band-hero" id="topo"><div class="in hero">
   <div>
@@ -390,6 +398,14 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
   <div class="mais-wrap" id="maisWrap"></div>
   <p class="nota">O horário fica confirmado quando eu responder no WhatsApp.</p>
 </div>
+
+<section class="blk" id="furos"><div class="in furos">
+  <button class="furos-img" type="button" id="mapaAbrir" aria-label="Ampliar o mapa da orelha"><img src="galeria/mapa-orelha.jpg" alt="Mapa da orelha com os nomes das perfurações: rook, forward hélix, daith, tragus, flat, hélix, mid-hélix, conch, minions e furos no lóbulo" loading="lazy"></button>
+  <div class="blk-h"><h2 class="d">Onde você quer <em>furar</em>?</h2>
+    <p>Conheça o nome de cada perfuração da orelha. Não sabe qual combina com você? Me manda uma foto da sua orelha no WhatsApp que eu te ajudo a montar a composição.</p>
+    <div class="ctas" style="margin-top:22px"><a class="btn dark" href="#joias">Escolher minha joia</a><a class="btn" id="bWhats3" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>
+  </div>
+</div></section>
 
 
 <section class="blk" id="como"><div class="in">
@@ -472,10 +488,12 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
     <div id="pjVarBox" hidden><div class="pj-lbl" style="margin-bottom:8px">Cor</div><div class="pj-meds" id="pjCores"></div>
       <div class="pj-lbl" style="margin:16px 0 8px">Tamanho da pedra</div><div class="pj-meds pj-tams" id="pjTams"></div></div>
     <label class="pj-perf" id="pjPerfBox"><input type="checkbox" id="pjPerf"><span><b>Quero a perfuração junto</b><br><span class="orig">Já saio com a joia colocada</span></span><span class="pr" id="pjPerfPr"></span></label>
+    <button class="pj-mapa" type="button" id="pjMapa">Não sabe o nome do furo? Ver mapa da orelha</button>
     <button class="btn dark pj-add" type="button" id="pjAdd">Adicionar ao carrinho</button>
     <div class="pj-ficha"><div class="pj-lbl">Sobre a joia</div><dl id="pjFicha"></dl></div>
     <ul class="pj-bens"><li>Joia nova, limpa e esterilizada antes de colocar</li><li>Hipoalergênica: resiste ao suor e ao uso diário</li><li>Perfuração com agulha e material estéreis e descartáveis</li><li>Cartão, Pix ou dinheiro</li></ul>
   </div></div></dialog>
+<dialog class="mapa" id="dlgMapa" aria-label="Mapa da orelha"><button class="pj-x" type="button" id="mapaX" aria-label="Fechar">×</button><img src="galeria/mapa-orelha.jpg" alt="Mapa da orelha com os nomes das perfurações" loading="lazy"></dialog>
 <dialog id="dlgMed" aria-label="Escolher medida"><form method="dialog" class="dlg"><h3 id="medNome"></h3><div class="orig">Escolha a medida</div><div class="med-list" id="medList"></div><div class="acts"><button class="btn" value="x">Cancelar</button></div></form></dialog>
 
 <dialog id="dlgCart" aria-label="Carrinho"><form method="dialog" class="dlg">
@@ -640,6 +658,10 @@ $('#pjThumbs').addEventListener('click', e=>{ const b = e.target.closest('[data-
 $('#pjE').addEventListener('click', ()=>irFoto(pj.i-1));
 $('#pjD').addEventListener('click', ()=>irFoto(pj.i+1));
 $('#pjX').addEventListener('click', ()=>$('#dlgJoia').close());
+const abreMapa = ()=> $('#dlgMapa').showModal();
+$('#pjMapa').addEventListener('click', abreMapa); $('#mapaAbrir').addEventListener('click', abreMapa);
+$('#mapaX').addEventListener('click', ()=>$('#dlgMapa').close());
+$('#dlgMapa').addEventListener('click', e=>{ if (e.target===$('#dlgMapa')) $('#dlgMapa').close(); });
 $('#dlgJoia').addEventListener('click', e=>{ if (e.target===$('#dlgJoia')) $('#dlgJoia').close(); });
 $('#pjCores').addEventListener('click', e=>{ const b = e.target.closest('[data-c]'); if (!b || b.disabled) return; pj.cor = b.dataset.c;
   if (!pj.g.itens.some(x=>x.cor===pj.cor && x.pedra===pj.ped && livreDe(x)>0)){ const y = pj.g.itens.find(x=>x.cor===pj.cor && livreDe(x)>0); if (y) pj.ped = y.pedra; }
@@ -798,7 +820,7 @@ $('#bAgendar2').addEventListener('click', abrirAgenda);
 
 // ---------- WhatsApp e horários de atendimento ----------
 const msgGeral = '💬 *CONTATO PELA VITRINE*\n\nOi Thiago! Vim pela sua vitrine de joias.';
-if (WA){ ['#bWhats','#bWhats2','#fWhats','#waFloat'].forEach(id=>{ $(id).href = linkWA(msgGeral); }); }
+if (WA){ ['#bWhats','#bWhats2','#bWhats3','#fWhats','#waFloat'].forEach(id=>{ $(id).href = linkWA(msgGeral); }); }
 else { $('#bWhats').hidden = true; $('#waFloat').hidden = true; $('#bAgendar').hidden = true; }
 if (AG.texto) $('#horas').textContent = 'Atendimento: ' + AG.texto; else (function(){
   const h = AG.horarios, faixa = w => Array.isArray(h[w]) ? `${hm2min(h[w][0])/60}h às ${hm2min(h[w][1])/60}h` : null;
