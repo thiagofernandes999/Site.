@@ -600,13 +600,11 @@ function pintaSel(){
   const off = x.normal ? Math.round((1-x.preco/x.normal)*100) : 0;
   $('#pjPreco').innerHTML = (x.normal?`<s>${brl(x.normal)}</s>`:'') + brl(x.preco) + (off>0?`<span class="off">${off}% OFF</span>`:'');
   const livre = x.max - noCart(x.id);
-  const f = pj.g.ficha||{}, dour = /dourad/i.test(pj.g.cor), arg = /argola/i.test(pj.g.nome);
-  const mm = String(x.medida||'').replace(',', '.').match(/([\d.]+)\s*[x×]\s*([\d.]+)/i), nb = v=>String(v).replace('.', ',');
-  const lin = [['Material','Titânio G23 (grau implante)'],
-    ['Cor', dour ? 'Dourado, banho PVD' : /natural/i.test(pj.g.cor) ? 'Prata (cor natural do titânio)' : pj.g.cor],
-    f.pedra && ['Pedra', f.pedra], f.fecho && ['Fecho', f.fecho],
-    mm && ['Espessura', nb(mm[1])+' mm'], mm && [arg?'Diâmetro':'Comprimento', nb(mm[2])+' mm'],
-    f.topo && ['Tamanho do topo', f.topo]].filter(Boolean);
+  const f = pj.g.ficha||{}, dour = /dourad/i.test(pj.g.cor);
+  const lin = [['Material','Titânio grau cirúrgico (G23)'],
+    ['Cor', dour ? 'Dourado' : /natural/i.test(pj.g.cor) ? 'Prata (cor natural do titânio)' : pj.g.cor],
+    f.pedra && ['Pedra', f.pedra.replace(' cravejada', ' (cravejada)')],
+    f.topo && ['Tamanho do enfeite', f.topo]].filter(Boolean);
   $('#pjFicha').innerHTML = lin.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   $('#pjAdd').disabled = livre<=0; $('#pjAdd').textContent = livre<=0 ? 'Já está no carrinho' : 'Adicionar ao carrinho';
 }
