@@ -203,6 +203,11 @@ dialog.mapa .pj-x{top:10px;right:10px}
 .campo{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);margin-top:12px}
 .campo input,.campo select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--field);color:var(--ink);font-size:16px;font-family:inherit}
 .cad{margin-top:16px;padding-top:4px;border-top:1px solid var(--line)}
+.opc{text-transform:none;letter-spacing:0;font-size:12px}
+.lnk-mapa{border:0;background:none;padding:0;margin-left:4px;font:inherit;font-size:12px;letter-spacing:0;text-transform:none;color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.locais{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.locais .chip{padding:7px 12px;font-size:12.5px;color:var(--ink)}
+.locais .chip.on{color:var(--dark-ink)}
 .cad .lbl{margin-top:12px}
 .cad-g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .cad-g .full{grid-column:1/-1}
@@ -513,6 +518,8 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
   <div class="lbl" id="lblHora">Horário</div>
   <div id="horaBox"></div>
   <div class="resumo" id="resumo"></div>
+  <div class="lbl">Onde você quer furar? <span class="opc">(opcional)</span> <button type="button" class="lnk-mapa" id="aMapa">ver mapa da orelha</button></div>
+  <div class="locais" id="aLocais"></div>
   <div class="cad">
     <div class="lbl">Seus dados para o cadastro</div>
     <div class="cad-g">
@@ -800,20 +807,30 @@ const oi = ()=>{ const nome = $('#aNome').value.trim().split(/\s+/)[0] || ''; re
 const blocoCad = ()=>{ const c = cad(); if (!c.nome && !c.tel) return '';
   return `\n\n📋 *CADASTRO*\nNome: ${c.nome||'-'}\nWhatsApp: ${c.tel||'-'}\nCidade: ${c.cidade||'-'}${c.origem?'\nComo me conheceu: '+c.origem:''}`; };
 const blocoJoias = ()=> `${linhasCart().join('\n')}\n` + (perfQ ? `Joias: ${brl(total())} · Perfuração: ${brl(perfQ*PERF.preco)}\n*Total: ${brl(totalGeral())}*` : `Total das joias: ${brl(total())}`);
+const LOCAIS = ['1º furo','2º furo','3º furo','Hélix','Mid-hélix','Flat','Tragus','Conch','Daith','Rook','Forward hélix','Minions','Nariz','Umbigo','Ainda não sei'];
+let locais = [];
+const pintaLocais = ()=>{ $('#aLocais').innerHTML = LOCAIS.map(l=>`<button type="button" class="chip ${locais.includes(l)?'on':''}" data-loc="${esc(l)}" aria-pressed="${locais.includes(l)}">${esc(l)}</button>`).join(''); };
+pintaLocais();
+$('#aLocais').addEventListener('click', e=>{ const b = e.target.closest('[data-loc]'); if (!b) return; const l = b.dataset.loc;
+  if (locais.includes(l)) locais = locais.filter(x=>x!==l);
+  else locais = l==='Ainda não sei' ? [l] : locais.filter(x=>x!=='Ainda não sei').concat(l);
+  pintaLocais(); atualizarEnviar(); });
+$('#aMapa').addEventListener('click', ()=>$('#dlgMapa').showModal());
+const blocoLocal = ()=> locais.length ? `\n📍 *Local:* ${locais.join(' + ')}` : '';
 function msgAgendamento(d){
   const quando = `${rotuloData(d,true)} às ${sel.hora}`;
-  if (cart.length) return `🛍️📅 *COMPRA + HORÁRIO MARCADO (carrinho)*\n\n${oi()} Marquei horário pela sua vitrine para *${quando}*, com ${qtdJoias()}:\n\n${blocoJoias()}${blocoCad()}\n\nPode confirmar?`;
-  return `📅 *HORÁRIO MARCADO (sem joia escolhida)*\n\n${oi()} Marquei horário pela sua vitrine para *${quando}*. Vou escolher a joia no studio.${blocoCad()}\n\nPode confirmar?`;
+  if (cart.length) return `🛍️📅 *COMPRA + HORÁRIO MARCADO (carrinho)*\n\n${oi()} Marquei horário pela sua vitrine para *${quando}*, com ${qtdJoias()}:${blocoLocal()}\n\n${blocoJoias()}${blocoCad()}\n\nPode confirmar?`;
+  return `📅 *HORÁRIO MARCADO (sem joia escolhida)*\n\n${oi()} Marquei horário pela sua vitrine para *${quando}*. Vou escolher a joia no studio.${blocoLocal()}${blocoCad()}\n\nPode confirmar?`;
 }
 function msgDomingo(d){
   const dia = `domingo, ${pad(d.d)}/${pad(d.m+1)}`;
   const joias = cart.length ? `\n\nJá escolhi ${qtdJoias()}:\n${blocoJoias()}` : '';
-  return `☀️ *QUERO UM HORÁRIO NO DOMINGO*\n\n${oi()} Quero escolher um horário para *${dia}*. Quais horários você tem disponíveis?${joias}${blocoCad()}`;
+  return `☀️ *QUERO UM HORÁRIO NO DOMINGO*\n\n${oi()} Quero escolher um horário para *${dia}*. Quais horários você tem disponíveis?${blocoLocal()}${joias}${blocoCad()}`;
 }
 $('#aEnviar').addEventListener('click', e=>{
   if ($('#aEnviar').classList.contains('off')){ e.preventDefault(); const f = faltaCad(); toast(!sel.hora ? 'Escolha um horário' : (f.length ? 'Preencha: ' + f.join(', ') : 'Escolha um horário')); return; }
   try { localStorage.setItem(KC+'-cad', JSON.stringify(cad())); } catch(err) {}
-  const dd = diaSel(); enviarCadastro(cad(), {tipo:'Agendou pelo site', horario: dd && sel.hora ? `${rotuloData(dd,true)} às ${sel.hora}` : '', joias: cart.length ? linhasCart().map(l=>l.replace(/^•\s*/,'')).join('; ') : ''});
+  const dd = diaSel(); enviarCadastro(cad(), {tipo:'Agendou pelo site', horario: dd && sel.hora ? `${rotuloData(dd,true)} às ${sel.hora}` : '', joias: cart.length ? linhasCart().map(l=>l.replace(/^•\s*/,'')).join('; ') : '', local: locais.join(' + ')});
 });
 $('#bAgendar').addEventListener('click', abrirAgenda);
 $('#bAgendar2').addEventListener('click', abrirAgenda);
