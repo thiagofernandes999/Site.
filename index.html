@@ -248,6 +248,11 @@ body:has(dialog[open]){overflow:hidden}
 .logo b{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em}
 .logo b i{font-family:var(--serif);font-weight:600;font-size:23px;color:var(--gold)}
 .logo span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cuid-card{display:flex;align-items:center;gap:14px;max-width:760px;margin:0 auto 18px;padding:16px 18px;border-radius:18px;background:var(--dark);color:var(--dark-ink);text-decoration:none}
+.cuid-card b{display:block;font-family:var(--display);font-size:16px}
+.cuid-card span span{display:block;font-size:14px;opacity:.8;margin-top:2px}
+.cuid-ic{font-size:26px;flex:0 0 auto}
+.cuid-ir{margin-left:auto;font-size:22px;flex:0 0 auto}
 .nav-links{display:flex;align-items:center;gap:24px;font-size:14px;font-family:var(--display);font-weight:500}
 .nav-links a{color:var(--ink2);text-decoration:none} .nav-links a:hover{color:var(--ink)}
 .nav-links .btn{padding:9px 18px;color:var(--dark-ink)}
@@ -371,7 +376,7 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 <div class="topbar" id="topbar" hidden></div>
 <nav class="nav" aria-label="Principal"><div class="nav-in">
   <a class="logo" href="#topo"><b>Thiago <i>Gabriel</i></b><span>Body Piercer · Lajeado/RS</span></a>
-  <div class="nav-links"><a class="lk" href="#trabalhos">Trabalhos</a><a class="lk" href="#joias">Joias</a><a class="lk" href="#furos">Furos</a><a class="lk" href="#sobre">Sobre</a><a class="lk" href="#duvidas">Dúvidas</a><a class="btn dark" href="#como">Agendar</a></div>
+  <div class="nav-links"><a class="lk" href="#trabalhos">Trabalhos</a><a class="lk" href="#joias">Joias</a><a class="lk" href="#furos">Furos</a><a class="lk" href="#sobre">Sobre</a><a class="lk" href="#duvidas">Dúvidas</a><a class="lk" href="cuidados/">Cuidados</a><a class="btn dark" href="#como">Agendar</a></div>
 </div></nav>
 <header class="band-hero" id="topo"><div class="in hero">
   <div>
@@ -456,6 +461,7 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 
 <section class="blk" id="duvidas"><div class="in">
   <div class="blk-h c"><h2 class="d">Perguntas que <em>sempre me fazem</em>.</h2><p>Se ficar alguma dúvida, me chama no WhatsApp.</p></div>
+  <a class="cuid-card" href="cuidados/"><span class="cuid-ic" aria-hidden="true">🩹</span><span><b>Já fez teu piercing?</b><span>Guia de cuidados: limpeza, o que não fazer, tempo de cicatrização e teu retorno.</span></span><span class="cuid-ir" aria-hidden="true">→</span></a>
   <div class="faq">
     <details><summary>Quanto custa a perfuração?</summary><p>A perfuração custa <b>R$ 60</b> em qualquer região (orelha, aba nasal ou umbigo). O valor final muda só pela joia, que você escolhe em titânio grau cirúrgico e tem o preço indicado na lista.</p></details>
     <details><summary>Quais as formas de pagamento?</summary><p>Cartão, Pix ou dinheiro.</p></details>
@@ -479,7 +485,7 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 <footer class="foot-site"><div class="in">
   <div><a class="logo" href="#topo"><b>Thiago <i>Gabriel</i></b><span>Body Piercer · Lajeado/RS</span></a><p style="margin-top:14px;max-width:320px">Piercing com estética personalizada, técnica e segurança. Joias de titânio grau cirúrgico.</p></div>
   <div><h4>Atendimento</h4><p>Perfuração R$ 60</p><p>Cartão, Pix ou dinheiro</p><p>Seg a sex · 19h às 22h</p><p>Sábado · 8h às 18h</p><p>Domingo · com aviso</p></div>
-  <div><h4>Contato</h4><p><a id="fWhats" href="#" target="_blank" rel="noopener">WhatsApp (51) 99431-2359</a></p><p><a href="https://www.instagram.com/thiagogabri3l/" target="_blank" rel="noopener">Instagram @thiagogabri3l</a></p><p>Lajeado/RS</p></div>
+  <div><h4>Contato</h4><p><a id="fWhats" href="#" target="_blank" rel="noopener">WhatsApp (51) 99431-2359</a></p><p><a href="https://www.instagram.com/thiagogabri3l/" target="_blank" rel="noopener">Instagram @thiagogabri3l</a></p><p>Lajeado/RS</p><p><a href="cuidados/">Cuidados com teu piercing</a></p></div>
 </div></footer>
 
 <button class="cart-bar" id="cartBar" type="button" hidden><span>🛍 <span id="cartQtd"></span></span><b id="cartTot"></b><span class="ver">Ver carrinho</span></button>
