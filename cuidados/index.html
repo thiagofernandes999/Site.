@@ -43,7 +43,11 @@ h1 em,h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight
 .calc{margin:22px 0 6px;background:var(--dark);color:var(--dark-ink);border-radius:22px;padding:20px}
 .calc h3{font-family:Poppins,sans-serif;font-size:17px;margin:0 0 4px;font-weight:600}
 .calc p.s{margin:0 0 14px;font-size:14px;opacity:.75}
-.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.calc .row{grid-template-columns:1fr}}
+.calc input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;display:block;line-height:1.2;text-align:left}
+.calc input[type=date]::-webkit-date-and-time-value{text-align:left}
+.calc select{min-height:48px}
 .calc label{display:flex;flex-direction:column;gap:5px;font-size:12px;letter-spacing:.04em;opacity:.85}
 .calc input,.calc select{font:inherit;font-size:16px;border-radius:12px;border:1px solid rgba(127,127,127,.4);padding:11px 12px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
 .res{margin-top:14px;display:grid;gap:10px}
@@ -187,15 +191,17 @@ h2{font-family:Poppins,sans-serif;font-weight:700;font-size:26px;line-height:1.1
 
   <section id="todo-dia">
     <p class="eyebrow">O básico</p>
-    <h2>Todo dia, <em>2 vezes</em></h2>
+    <h2>Todo dia, <em>sem pular</em></h2>
     <p class="sub">Toca em cada passo quando fizer. Amanhã a lista zera.</p>
     <div class="check" id="check">
       <button class="ck" type="button" aria-pressed="false" data-k="0"><span class="bx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Lava as mãos</b><span class="t">Antes de encostar no piercing.</span></span></button>
       <button class="ck" type="button" aria-pressed="false" data-k="1"><span class="bx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Limpa com soro fisiológico</b><span class="t">2x ao dia, usando gaze ou cotonete.</span></span></button>
       <button class="ck" type="button" aria-pressed="false" data-k="2"><span class="bx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Seca sem esfregar</b><span class="t">Com gaze ou cotonete. Papel toalha não, que solta fiapo.</span></span></button>
       <button class="ck" type="button" aria-pressed="false" data-k="3"><span class="bx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Deixa a joia quietinha</b><span class="t">Não gira, não puxa.</span></span></button>
+      <button class="ck" type="button" aria-pressed="false" data-k="4"><span class="bx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>No banho, lava com sabonete neutro</b><span class="t">Faz espuma, passa em volta do furo sem girar a joia e enxágua bem, sem deixar resto de sabonete.</span></span></button>
+      <button class="ck" type="button" aria-pressed="false" data-k="5"><span class="bx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Seca bem depois do banho</b><span class="t">Com gaze ou cotonete. Piercing úmido e resto de sabonete são o que dá mau cheiro.</span></span></button>
     </div>
-    <div class="prog"><span id="progTx">Hoje: 0 de 4</span><span id="progOk"></span></div>
+    <div class="prog"><span id="progTx">Hoje: 0 de 6</span><span id="progOk"></span></div>
   </section>
 
   <section id="nao-fazer">
@@ -222,7 +228,8 @@ h2{font-family:Poppins,sans-serif;font-weight:700;font-size:26px;line-height:1.1
     <h2>Dúvidas que <em>todo mundo</em> tem</h2>
     <p class="sub">Toca na pergunta para ver a resposta.</p>
     <div class="faq">
-      <details><summary>Posso tomar banho?</summary><p>Pode. Deixa a água correr, tira o resto de shampoo ou sabonete e depois limpa com soro e seca.</p></details>
+      <details><summary>Posso tomar banho?</summary><p>Pode, e é bom. Lava em volta do piercing com <b>sabonete neutro</b>, deixa a água correr e tira todo o resto de shampoo ou sabonete. Depois <b>seca bem</b> e limpa com soro.</p></details>
+      <details><summary>Meu piercing tá com mau cheiro. Por quê?</summary><p>Quase sempre é resto de sabonete, suor ou umidade acumulando em volta da joia. No banho, lava com <b>sabonete neutro</b>, enxágua bem e <b>seca direitinho</b> depois. Se o cheiro vier junto com pus verde ou escuro, dor ou calor, me chama.</p></details>
       <details><summary>Quando posso trocar a joia?</summary><p>Só depois de cicatrizado. A primeira troca a gente faz junto, aqui no estúdio.</p></details>
       <details><summary>Saiu uma casquinha amarelada. É normal?</summary><p>É. Amolece com soro e deixa sair sozinha. <b>Nunca arranca.</b></p></details>
     </div>
@@ -318,8 +325,8 @@ const hoje = iso(new Date());
 let feito = (ls.get('tg-cuidados-check')||{})[hoje] || [];
 function pintaCheck(){
   $$('.ck').forEach(b=>b.setAttribute('aria-pressed', feito.includes(+b.dataset.k)));
-  $('#progTx').textContent = `Hoje: ${feito.length} de 4`;
-  $('#progOk').innerHTML = feito.length===4 ? '<b>Tudo certo hoje ✓</b>' : '';
+  $('#progTx').textContent = `Hoje: ${feito.length} de ${$$('.ck').length}`;
+  $('#progOk').innerHTML = feito.length===$$('.ck').length ? '<b>Tudo certo hoje ✓</b>' : '';
 }
 $('#check').addEventListener('click', e=>{ const b = e.target.closest('.ck'); if (!b) return; const k = +b.dataset.k;
   feito = feito.includes(k) ? feito.filter(x=>x!==k) : feito.concat(k); ls.set('tg-cuidados-check', {[hoje]: feito}); pintaCheck(); });
