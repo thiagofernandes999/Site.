@@ -347,6 +347,34 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 .mq-it{margin:0;width:200px;flex:0 0 auto;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
 .mq-it img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .mq-it figcaption{padding:10px 14px;font-family:var(--display);font-size:12.5px;font-weight:500;color:var(--ink2)}
+/* vídeo do atendimento */
+.vd{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:56px;align-items:center}
+.vd-v{position:relative;margin:0;border-radius:24px;overflow:hidden;background:#111;aspect-ratio:9/16;box-shadow:0 30px 60px -30px rgba(20,17,15,.45)}
+.vd-v video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.vd-som{position:absolute;z-index:2;right:12px;bottom:58px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:0;border-radius:999px;background:rgba(20,17,15,.72);color:#fff;font-family:var(--display);font-size:13px;font-weight:500;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vd-som .i-som{display:none}
+.vd-som[aria-pressed="true"] .i-som{display:block}
+.vd-som[aria-pressed="true"] .i-mudo{display:none}
+.vd-som[aria-pressed="true"] span{display:none}
+.vd-tag{pointer-events:none;position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(20,17,15,.72);color:#fff;font-family:var(--display);font-size:12.5px;font-weight:500;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vd-v figcaption{pointer-events:none;position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-family:var(--display);font-size:13px;font-weight:500}
+.vd-t h2.d{font-size:40px;line-height:1.1;margin:16px 0 0}
+.vd-t > p{font-size:16px;line-height:1.75;color:var(--ink2);margin:16px 0 0;max-width:560px}
+.vd-l{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.vd-l li{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:15px;font-weight:500;color:var(--ink)}
+.vd-l svg{color:var(--gold);flex:0 0 auto}
+.vd-t .vd-st{max-width:none;line-height:1.4;margin:28px 0 10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.vd-ig{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+.vd-ig a{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.vd-ig img{width:52px;height:72px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.vd-ig b{display:block;font-family:var(--display);font-size:13px;font-weight:600;line-height:1.35}
+.vd-ig small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+@media (max-width:900px){
+  .vd{grid-template-columns:1fr;gap:28px}
+  .vd-v{width:min(80%,300px);margin:0 auto}
+  .vd-t h2.d{font-size:32px}
+}
+@media (max-width:600px){ .vd-ig{grid-template-columns:1fr} }
 /* avaliações do Google */
 .g-ic{width:18px;height:18px;flex:0 0 auto}
 .g-est{color:#F4B400;letter-spacing:1px;font-size:14px;line-height:1}
@@ -549,6 +577,29 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 
 
 
+<section class="blk" id="video" style="padding-top:0"><div class="in">
+  <div class="vd">
+    <figure class="vd-v">
+      <video id="vdV" muted loop playsinline preload="none" poster="galeria/video-umbigo-click.jpg" data-src="galeria/video-umbigo-click.mp4" aria-label="Vídeo de atendimento: troca da joia do umbigo por um click de titânio"></video>
+      <button class="vd-som" id="vdSom" type="button" aria-pressed="false"><svg class="i-mudo" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="i-som" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Toque pra ouvir</span></button>
+      <span class="vd-tag"><svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>+90 mil visualizações</span>
+      <figcaption>Troca da joia do umbigo por um click de titânio</figcaption>
+    </figure>
+    <div class="vd-t">
+      <span class="pill">Diferencial do studio</span>
+      <h2 class="d">Seu atendimento <em>vira vídeo</em>.</h2>
+      <p>Eu gravo cada atendimento, edito e te mando o vídeo de presente, pra você guardar esse momento. Ele só vai pro Instagram se você autorizar.</p>
+      <ul class="vd-l"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Gravado e editado por mim</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Você recebe o vídeo pra guardar</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Só posto com a sua autorização</li></ul>
+      <p class="vd-st">Dicas que viralizaram no Instagram</p>
+      <div class="vd-ig">
+        <a href="https://www.instagram.com/reel/Dfp-LODBja2/" target="_blank" rel="noopener"><img src="galeria/reel-cicatriza.jpg" alt="" loading="lazy"><span><b>Teu piercing não cicatriza de jeito nenhum?</b><small>+160 mil visualizações</small></span></a>
+        <a href="https://www.instagram.com/reel/Df28V7vAQwm/" target="_blank" rel="noopener"><img src="galeria/reel-cicatrizado.jpg" alt="" loading="lazy"><span><b>Pare de fazer isso se você quer um piercing cicatrizado</b><small>+9 mil visualizações</small></span></a>
+      </div>
+      <a class="btn" href="https://www.instagram.com/thiagogabri3l/" target="_blank" rel="noopener" style="margin-top:18px">Ver mais vídeos no Instagram</a>
+    </div>
+  </div>
+</div></section>
+
 <section class="blk alt" id="feedbacks" style="padding-bottom:72px"><div class="in">
   <div class="blk-h c"><h2 class="d">Quem já furou <em>comigo</em>.</h2><p>Avaliações no Google e mensagens reais que recebi de clientes.</p></div>
   <div class="g-blk"><a class="g-nota" href="https://www.google.com/maps/place/Thiago+Fernandes+%7C+BODY+PIERCING/@-29.4305391,-52.0281986,17z/data=!4m8!3m7!1s0x951c8bf50b4020e5:0x7c3e2acf00617138!8m2!3d-29.4305391!4d-52.0281986!9m1!1b1!16s%2Fg%2F11zy8xzrll" target="_blank" rel="noopener"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span class="g-n">5,0</span><span class="g-mid"><span class="g-est" aria-label="5 estrelas">★★★★★</span><span>Nota no Google · mais de 20 avaliações</span></span><span class="g-ver">Ver todas →</span></a><div class="g-l"><figure class="g-c"><div class="g-h"><span class="av">D</span><span class="g-q"><b>Daniela K.</b><span class="g-est" aria-label="5 estrelas">★★★★★</span></span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></div><blockquote>Profissional muito atencioso, demonstra cuidado, conhecimento e dedicação no que faz. Explica muito bem cada etapa do procedimento e transmite bastante confiança. Recomendo pelo profissionalismo!</blockquote></figure><figure class="g-c"><div class="g-h"><span class="av">F</span><span class="g-q"><b>Felipe B.</b><span class="g-est" aria-label="5 estrelas">★★★★★</span></span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></div><blockquote>Atendimento muito bom, não teve pressa pra realizar o procedimento e explicou o passo a passo de como funciona a perfuração.</blockquote></figure><figure class="g-c"><div class="g-h"><span class="av">C</span><span class="g-q"><b>Camila M.</b><span class="g-est" aria-label="5 estrelas">★★★★★</span></span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></div><blockquote>Ótima experiência!! Me explicou todo o processo, ansiosa pelos próximos 🌟🌟🌟🌟🌟</blockquote></figure><figure class="g-c"><div class="g-h"><span class="av">S</span><span class="g-q"><b>Savana S.</b><span class="g-est" aria-label="5 estrelas">★★★★★</span></span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></div><blockquote>Minha experiência foi maravilhosa, profissional com muita tranquilidade e precisão no seu trabalho. Super recomendo.</blockquote></figure></div></div>
@@ -575,6 +626,7 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
     <details><summary>Dói?</summary><p>É uma picada rápida, de segundos. A sensação varia de pessoa para pessoa, e eu explico cada passo antes de começar.</p></details>
     <details><summary>É seguro? Como é a higiene?</summary><p>Sim. A agulha é esterilizada e descartável, usada uma única vez. Eu abro a embalagem da <b>agulha e da joia na sua frente</b>, na hora de furar, e trabalho com luva e máscara. As joias são de titânio grau cirúrgico.</p></details>
     <details><summary>Posso levar alguém junto?</summary><p>Pode sim! Você pode trazer uma amiga, o namorado, a mãe ou quem deixar você mais à vontade. E se você tem menos de 18 anos, o responsável precisa vir junto.</p></details>
+    <details><summary>Você grava o atendimento?</summary><p>Sim! Eu gravo cada atendimento, edito e te mando o vídeo pra você guardar esse momento. <b>Só posto no Instagram se você autorizar.</b></p></details>
     <details><summary>Posso levar uma foto de referência?</summary><p>Pode! Eu avalio se aquela posição funciona na sua anatomia e adapto, porque nem todo piercing que fica lindo numa foto fica igual em outra orelha.</p></details>
     <details><summary>Quanto tempo leva para cicatrizar?</summary><p>Depende do local: lóbulo leva semanas, cartilagem leva meses e umbigo de 6 meses a 1 ano. Cada corpo é diferente, por isso eu acompanho você no WhatsApp.</p></details>
     <details><summary>Como eu cuido depois de furar?</summary><p>Limpeza com soro fisiológico duas vezes ao dia, sem girar a joia e sem álcool nem água oxigenada. Eu passo todas as orientações no atendimento.</p></details>
@@ -982,6 +1034,18 @@ if (promoAtiva){ const [yy,mm,dd] = PROMO.ate.split('-'); const b = $('#promoBar
 render();
 
 document.getElementById('bCvs')?.addEventListener('click', ()=>{ document.getElementById('cvs').classList.add('aberto'); });
+// vídeo do atendimento: carrega e toca só quando aparece na tela
+(function(){
+  const v = document.getElementById('vdV'), b = document.getElementById('vdSom'); if (!v) return;
+  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const carregar = ()=>{ if (!v.src){ v.src = v.dataset.src; } };
+  const tocar = ()=>{ carregar(); const p = v.play(); if (p && p.catch) p.catch(()=>{}); };
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ if (!reduz || !v.muted) tocar(); } else v.pause(); }), {threshold:.35}).observe(v);
+  }
+  v.addEventListener('click', ()=>{ if (v.paused) tocar(); else v.pause(); });
+  b.addEventListener('click', ()=>{ v.muted = !v.muted; b.setAttribute('aria-pressed', String(!v.muted)); if (!v.muted){ v.currentTime = v.currentTime < 1 ? 0 : v.currentTime; tocar(); } });
+})();
 // faixas que correm sozinhas; o dedo (ou mouse) assume o controle
 (function(){
   const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
