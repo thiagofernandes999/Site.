@@ -227,8 +227,13 @@ dialog.mapa .pj-x{top:10px;right:10px}
 .sinal b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 .sinal ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .sinal li::before{content:'✓ ';color:var(--gold)}
-.pix-qr{display:flex;justify-content:center;margin:14px 0 6px}
-.pix-qr svg{width:min(220px,62vw);height:auto;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.pix-big{width:100%;justify-content:center;margin-top:16px;font-size:16px;padding:14px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pix-in{position:absolute;left:-9999px;opacity:0}
+.pix-chave{font-size:13px;color:var(--ink2);margin-top:12px;text-align:center}
+.pix-pc{display:none;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-top:8px}
+@media (min-width:900px) and (pointer:fine){.pix-pc{display:flex}}
+.pix-qr{display:flex;justify-content:center;margin:6px 0 2px}
+.pix-qr svg{width:170px;height:auto;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
 .pix-cod{display:flex;gap:8px;margin-top:10px}
 .pix-cod input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--field);color:var(--ink2);font-size:13px;font-family:ui-monospace,monospace}
 .pix-val{text-align:center;font-size:13px;color:var(--ink2)}
@@ -728,9 +733,11 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 <dialog id="dlgPix" aria-label="Pagar o sinal no Pix"><form method="dialog" class="dlg">
   <h3>Falta só o sinal</h3>
   <div class="pix-val"><b>R$ 30,00</b>sinal no Pix · descontado do total no dia</div>
-  <div class="pix-qr" id="pixQr"></div>
-  <div class="pix-cod"><input type="text" id="pixCod" readonly aria-label="Código Pix copia e cola"><button class="btn" type="button" id="pixCopiar">Copiar</button></div>
-  <ol class="pix-pas"><li>No app do banco, escolha <b>Pix → Copia e cola</b> (ou leia o QR Code) e pague.</li><li>Toque em <b>Enviar pedido no WhatsApp</b> e mande o comprovante na conversa.</li><li>Eu confirmo teu horário por lá. 🙌</li></ol>
+  <button class="btn pix-big" type="button" id="pixCopiar">Copiar código Pix</button>
+  <input type="text" id="pixCod" class="pix-in" readonly aria-label="Código Pix copia e cola" tabindex="-1">
+  <ol class="pix-pas"><li>Toque em <b>Copiar código Pix</b>, abra o app do banco, vá em <b>Pix → Pix Copia e Cola</b>, cole e pague. O valor já vem certinho.</li><li>Toque em <b>Enviar pedido no WhatsApp</b> e mande o comprovante na conversa.</li><li>Eu confirmo teu horário por lá. 🙌</li></ol>
+  <div class="pix-chave">Prefere digitar a chave? <b>Celular: (51) 99431-2359</b></div>
+  <div class="pix-pc"><div class="pix-qr" id="pixQr"></div><span>Tá no computador? Leia o QR Code com o celular.</span></div>
   <div class="cad-ok" id="pixNome"></div>
   <div class="acts"><button class="btn" value="x">Voltar</button><a class="btn wa" id="pixEnviar" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a></div>
 </form></dialog>
@@ -1052,7 +1059,7 @@ if (PIX){ $('#pixQr').innerHTML = PIX.svg; $('#pixCod').value = PIX.codigo; $('#
   if (PIX.nome) $('#pixNome').textContent = 'O Pix aparece no nome de ' + PIX.nome + '.';
   $('#pixCopiar').addEventListener('click', async ()=>{ const i = $('#pixCod');
     try { await navigator.clipboard.writeText(i.value); } catch(err){ i.select(); try { document.execCommand('copy'); } catch(e2){} }
-    toast('Código Pix copiado'); });
+    toast('Código Pix copiado! Agora cole no app do banco'); $('#pixCopiar').textContent = 'Copiado ✓ Copiar de novo'; });
 } else { $('#aSinalPix').textContent = 'Depois de marcar, eu te mando a chave Pix do sinal no WhatsApp'; }
 $('#bAgendar').addEventListener('click', abrirAgenda);
 $('#bAgendar2').addEventListener('click', abrirAgenda);
