@@ -934,6 +934,9 @@ function enviarCadastro(c, extra){
     body: JSON.stringify(Object.assign({}, c, extra||{}))}).catch(()=>{}); } catch(e) {}
 }
 let DIAS = [], sel = {dia:null, hora:null};
+const ORIGEM = (()=>{ try { const u = new URLSearchParams(location.search).get('utm_source')||'', r = document.referrer||'';
+  const v = /google/i.test(u) ? 'Google' : /instagram/i.test(u) ? 'Instagram' : /instagram\.com/i.test(r) ? 'Instagram' : /\.google\./i.test(r) ? 'Google' : '';
+  if (v) sessionStorage.setItem('tp-origem', v); return v || sessionStorage.getItem('tp-origem') || ''; } catch(e) { return ''; } })();
 const CAMPOS = [['#aNome','nome'],['#aTel','tel'],['#aCidade','cidade'],['#aOrigem','origem']];
 const soDig = v => String(v||'').replace(/\D/g,'');
 function mascTel(v){ let d = soDig(v); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0,11);
@@ -949,6 +952,7 @@ function abrirAgenda(){
   DIAS = montarDias();
   if (!sel.dia || !DIAS.some(d=>d.key===sel.dia && (d.temLivre||d.consulta))){ const p = DIAS.find(d=>d.temLivre); sel = {dia: p ? p.key : null, hora:null}; }
   try { const c = JSON.parse(localStorage.getItem(KC+'-cad') || '{}'); CAMPOS.forEach(([id,k])=>{ if (!$(id).value && c[k]) $(id).value = c[k]; }); } catch(e) {}
+  if (!$('#aOrigem').value && ORIGEM) $('#aOrigem').value = ORIGEM;
   renderAgenda(); $('#dlgAgenda').showModal();
 }
 const diaSel = ()=> DIAS.find(d=>d.key===sel.dia);
