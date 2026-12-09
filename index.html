@@ -298,6 +298,14 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 .sobre img{width:100%;aspect-ratio:4/5;height:auto;border-radius:24px;object-fit:cover;object-position:50% 80%;display:block;box-shadow:0 30px 60px -30px rgba(20,17,15,.35)}
 .sobre p{font-size:16px;line-height:1.75;color:var(--ink2);margin:16px 0 0;max-width:640px}
 .sobre .ass{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--ink);margin-top:18px}
+.studio-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:36px}
+.studio-g figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.studio-g img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.studio-g .st-a{grid-row:span 2}
+.studio-g .st-a img{aspect-ratio:auto;height:100%}
+.studio-g figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:rgba(20,17,15,.66);color:#fff;font-family:var(--display);font-size:12.5px;font-weight:500;line-height:1.35;padding:6px 11px;border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.st-end{text-align:center;margin:22px 0 0;color:var(--ink2);font-size:15px;line-height:1.6}
+@media (max-width:900px){ .studio-g{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px} .studio-g .st-a{grid-column:span 2;grid-row:auto} .studio-g .st-a img{aspect-ratio:4/4.4;height:auto} .studio-g figcaption{font-size:11.5px;left:8px;bottom:8px;padding:5px 9px} }
 .trab{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .trab figure{margin:0;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
 .trab img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
@@ -447,6 +455,17 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
       <div class="ass">— Thiago</div>
     </div>
   </div>
+</div></section>
+<section class="blk" id="studio" style="padding-top:0"><div class="in">
+  <div class="blk-h c"><h2 class="d">Conheça o <em>studio</em>.</h2><p>Sala própria no bairro Conventos, em Lajeado. Ambiente limpo e reservado, com o material esterilizado aberto na sua frente.</p></div>
+  <div class="studio-g">
+    <figure class="st-a"><img src="galeria/studio-sala.jpg" alt="Sala de perfuração do studio, com maca preta, espelho e bancada" loading="lazy"><figcaption>Sala de perfuração</figcaption></figure>
+    <figure><img src="galeria/studio-recepcao.jpg" alt="Recepção do studio com mesa e banquetas" loading="lazy"><figcaption>Recepção</figcaption></figure>
+    <figure><img src="galeria/studio-thiago.jpg" alt="Thiago de máscara e luvas durante uma perfuração" loading="lazy" style="object-position:40% 50%"><figcaption>Luva e máscara em todo atendimento</figcaption></figure>
+    <figure><img src="galeria/studio-bancada.jpg" alt="Bancada com campo azul e instrumentos em embalagens lacradas" loading="lazy"><figcaption>Bancada com material esterilizado</figcaption></figure>
+    <figure><img src="galeria/studio-abrindo.jpg" alt="Mãos de luva abrindo a embalagem esterilizada na hora da perfuração" loading="lazy"><figcaption>Embalagem aberta na sua frente</figcaption></figure>
+  </div>
+  <p class="st-end">Rua dos Palmitos, 55, sala 101 · Conventos, Lajeado/RS · <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20dos%20Palmitos%2C%2055%2C%20Conventos%2C%20Lajeado%20-%20RS" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;white-space:nowrap">Abrir no mapa</a></p>
 </div></section>
 
 
