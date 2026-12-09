@@ -373,5 +373,6 @@ const secs = $$('section[id]');
 const obs = new IntersectionObserver(es=>{ es.forEach(e=>{ if (e.isIntersecting){ $$('.chips a').forEach(a=>{ const on = a.getAttribute('href')==='#'+e.target.id; a.classList.toggle('on', on); if (on){ const c = $('#chips'); c.scrollTo({left: a.offsetLeft - (c.clientWidth - a.offsetWidth)/2, behavior:'smooth'}); } }); } }); }, {rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>obs.observe(s));
 </script>
+<script>(function(){var K='tp-nao-contar';function q(){var h=location.hash;try{if(h==='#nao-contar'||h==='#contar'){if(h==='#contar')localStorage.removeItem(K);else localStorage.setItem(K,'1');history.replaceState(null,'',location.pathname+location.search);alert(h==='#contar'?'Contagem de visitas ligada de novo neste aparelho.':'Pronto! Este aparelho n\u00e3o entra mais na contagem de visitas.');}}catch(e){}}q();addEventListener('hashchange',q);try{if(localStorage.getItem(K))return;}catch(e){}if(location.hostname.replace(/^www\./,'')!=="thiagopiercing.com.br")return;var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',JSON.stringify({token:"eb4a390aa89749e3be205ee6ca06a02a",spa:false}));document.head.appendChild(s);})();</script>
 </body>
 </html>
