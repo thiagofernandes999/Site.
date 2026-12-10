@@ -171,6 +171,10 @@ dialog.mapa .pj-x{top:10px;right:10px}
 .c-list{display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow:auto;margin:8px 0 4px}
 .c-item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
 .c-item img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px}
+.c-ver{position:relative;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;display:block}
+.c-ver span{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--field)}
+.c-vn{all:unset;cursor:pointer;display:block}
+.c-fotos{all:unset;cursor:pointer;font-size:12px;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-top:2px;display:inline-block}
 .c-item .vn{font-size:13px}
 .c-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
@@ -820,7 +824,7 @@ $('#grid').addEventListener('click', e=>{
 });
 let pj = {g:null, sel:null, i:0};
 function fotosDe(g){ const l = (g.galeria||[]).slice(0,3); return l.length ? l : [foto(g.foto)].filter(Boolean); }
-function abrirJoia(g){
+function abrirJoia(g, idPref){
   pj = {g, sel:null, i:0};
   const fs = fotosDe(g);
   $('#pjMain').classList.remove('zoom');
@@ -831,7 +835,7 @@ function abrirJoia(g){
   $('#pjCor').textContent = g.cor; $('#pjNome').textContent = g.nome;
   $('#pjDesc').textContent = g.desc||''; $('#pjDesc').hidden = !g.desc;
   const livres = g.itens.filter(x=>x.max-noCart(x.id)>0);
-  pj.sel = (livres[0]||g.itens[0]).id;
+  pj.sel = (idPref && porId[idPref] && porId[idPref].g===g) ? idPref : (livres[0]||g.itens[0]).id;
   const temMed = !g.var && g.itens.some(x=>x.medida);
   $('#pjMedBox').hidden = !temMed; $('#pjVarBox').hidden = !g.var;
   if (g.var){ const x0 = porId[pj.sel]; pj.cor = x0.cor; pj.ped = x0.pedra; }
@@ -839,6 +843,7 @@ function abrirJoia(g){
   $('#pjPerf').checked = false; $('#pjPerfPr').innerHTML = precoPerfHTML();
   pintaSel();
   $('#dlgJoia').showModal(); $('#pjMain').scrollLeft = 0;
+  [$('#dlgJoia'), ...$$('#dlgJoia > *, #dlgJoia .pj-info, #dlgJoia .pj-body')].forEach(el=>{ if (el) el.scrollTop = 0; });
   const kc = g.var ? (g.fotoCor||{})[pj.cor] : 0; if (kc){ $('#pjMain').scrollLeft = kc*$('#pjMain').clientWidth; pj.i = kc; }
 }
 const livreDe = x=> x.max - noCart(x.id);
@@ -898,8 +903,8 @@ $('#medList').addEventListener('click', e=>{ const m = e.target.closest('[data-m
 
 function renderCart(){
   $('#cList').innerHTML = cart.length ? cart.map(c=>{ const x = porId[c.id];
-    return `<div class="c-item" data-cid="${esc(c.id)}"><img src="${foto(x.foto||x.g.foto)}" alt="">
-      <div><div class="vn">${esc(x.g.nome)}</div><div class="orig">${esc(descCli(x))} · ${brl(x.preco)}</div></div>
+    return `<div class="c-item" data-cid="${esc(c.id)}"><button type="button" class="c-ver" data-ver="${esc(c.id)}" aria-label="Ver fotos de ${esc(x.g.nome)}"><img src="${foto(x.foto||x.g.foto)}" alt=""><span aria-hidden="true">⤢</span></button>
+      <div><button type="button" class="vn c-vn" data-ver="${esc(c.id)}">${esc(x.g.nome)}</button><div class="orig">${esc(descCli(x))} · ${brl(x.preco)}</div><button type="button" class="c-fotos" data-ver="${esc(c.id)}">Ver fotos</button></div>
       <div class="c-right"><div class="qty"><button type="button" data-cq="-1" aria-label="Tirar 1">−</button><span>${c.q}</span><button type="button" data-cq="1" aria-label="Colocar 1">+</button></div><span class="money">${brl(c.q*x.preco)}</span></div></div>`; }).join('')
     : '<div class="c-empty">Seu carrinho está vazio.</div>';
   ajustaPerf();
@@ -914,7 +919,10 @@ function renderCart(){
 }
 $('#cartBar').addEventListener('click', ()=>{ renderCart(); $('#dlgCart').showModal(); });
 $('#cPerfUp').addEventListener('click', e=>{ if (e.target.closest('#cAddPerf')){ perfQ = 1; ajustaPerf(); renderCart(); render(); toast('Perfuração adicionada'); } });
+let doCarrinho = false;
+$('#dlgJoia').addEventListener('close', ()=>{ if (doCarrinho){ doCarrinho = false; renderCart(); $('#dlgCart').showModal(); } });
 $('#cList').addEventListener('click', e=>{
+  const v = e.target.closest('[data-ver]'); if (v){ const x = porId[v.dataset.ver]; if (x){ $('#dlgCart').close(); doCarrinho = true; abrirJoia(x.g, x.id); } return; }
   const pq = e.target.closest('[data-pq]'); if (pq){ const d = +pq.dataset.pq; if (d>0 && perfQ>=nJoias()){ toast('Uma perfuração por joia'); return; } perfQ += d; ajustaPerf(); renderCart(); render(); return; }
   const b = e.target.closest('[data-cq]'); if (!b) return;
   const id = b.closest('[data-cid]').dataset.cid; const c = cart.find(x=>x.id===id); if (!c) return;
