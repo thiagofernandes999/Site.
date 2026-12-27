@@ -283,7 +283,9 @@ body:has(dialog[open]){overflow:hidden}
 .fid-card{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .nav-links{display:flex;align-items:center;gap:24px;font-size:14px;font-family:var(--display);font-weight:500}
 .nav-links a{color:var(--ink2);text-decoration:none} .nav-links a:hover{color:var(--ink)}
-.nav-links .btn{padding:9px 18px;color:var(--dark-ink)}
+.nav-links .btn,.nav-links a.btn:hover{padding:9px 18px;color:var(--dark-ink)}
+.preco-topo{margin:0 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);max-width:500px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.preco-topo b{display:block;font-family:var(--display);font-size:18px;font-weight:600;line-height:1.35;color:var(--ink)}
 h1.d,h2.d{font-family:var(--display);font-weight:700;letter-spacing:-.03em;color:var(--ink);margin:0}
 h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold);letter-spacing:0}
 .pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:12.5px;font-weight:500;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
@@ -517,15 +519,16 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 <div class="topbar" id="topbar" hidden></div>
 <nav class="nav" aria-label="Principal"><div class="nav-in">
   <a class="logo" href="#topo"><b>Thiago <i>Gabriel</i></b><span>Body Piercer · Lajeado/RS</span></a>
-  <div class="nav-links"><a class="lk" href="#trabalhos">Trabalhos</a><a class="lk" href="#joias">Joias</a><a class="lk" href="#furos">Furos</a><a class="lk" href="#sobre">Sobre</a><a class="lk" href="#duvidas">Dúvidas</a><a class="lk" href="cuidados/">Cuidados</a><a class="btn dark" href="#como">Agendar</a></div>
+  <div class="nav-links"><a class="lk" href="#trabalhos">Trabalhos</a><a class="lk" href="#joias">Joias</a><a class="lk" href="#furos">Furos</a><a class="lk" href="#sobre">Sobre</a><a class="lk" href="#duvidas">Dúvidas</a><a class="lk" href="cuidados/">Cuidados</a><a class="btn dark" id="bAgendarTopo" href="#como">Agendar</a></div>
 </div></nav>
 <header class="band-hero" id="topo"><div class="in hero">
   <div>
     <h1 class="d">Seu piercing, o <em>destaque</em> do rolê.</h1>
     <p class="lead">Perfuração com técnica profissional, material estéril e descartável e joias de titânio grau cirúrgico. Cada furo é planejado para a sua anatomia e só é feito depois da sua aprovação.</p>
-    <div class="ctas"><button class="btn dark" id="bAgendar" type="button">Agendar horário</button><a class="btn" id="bFoto" href="#" target="_blank" rel="noopener">Mandar foto da orelha</a></div>
-    <p class="sub-cta">Não sabe qual furo combina com você? Mande uma foto da orelha, de lado, e receba duas opções marcadas com o valor. Menor de 18 anos: peça para o responsável mandar.</p>
-    <p class="sub-cta"><a href="#joias">Ver joias e preços</a> · <a id="bWhats" href="#" target="_blank" rel="noopener">Outra dúvida? Chame no WhatsApp</a></p>
+    <div class="preco-topo"><b>Perfuração R$ 60 + a joia que você escolher</b>Pra reservar o horário, um sinal de R$ 30 no Pix, que é descontado no dia.</div>
+    <div class="ctas"><button class="btn dark" id="bAgendar" type="button">Agendar horário</button><a class="btn" id="bWhats" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>
+    <p class="sub-cta">Não sabe qual furo ou joia escolher? Me chama que eu te ajudo a decidir. Menor de 18 anos: peça para o responsável chamar.</p>
+    <p class="sub-cta"><a href="#joias">Ver joias e preços</a></p>
     <a class="g-selo" href="#feedbacks"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span class="g-est">★★★★★</span><span><b>5,0 no Google</b> · mais de 20 avaliações</span></a>
     <div class="horas" id="horas" style="margin-top:18px"></div>
   </div>
@@ -567,12 +570,13 @@ h1.d em,h2.d em{font-family:var(--serif);font-style:italic;font-weight:600;color
 
 
 <section class="blk" id="como"><div class="in">
-  <div class="blk-h"><h2 class="d">Como <em>agendar</em>.</h2><p>Três passos, tudo pelo WhatsApp.</p></div>
+  <div class="blk-h"><h2 class="d">Como <em>agendar</em>.</h2><p>Três passos, direto aqui no site.</p></div>
   <div class="passos">
     <div class="passo"><span class="n">1</span><div><h3>Escolha a joia</h3><p>Veja as joias acima e coloque no carrinho — ou escolha comigo no studio.</p></div></div>
-    <div class="passo"><span class="n">2</span><div><h3>Marque o horário</h3><p>Seg a sex 8h30–20h · Sáb 8h–18h · Dom com aviso.</p></div></div>
+    <div class="passo"><span class="n">2</span><div><h3>Marque o horário</h3><p>Seg a sex 8h30–20h · Sáb 8h–18h · Dom com aviso. Um sinal de R$ 30 no Pix reserva o horário e é descontado no dia.</p></div></div>
     <div class="passo"><span class="n">3</span><div><h3>Eu confirmo</h3><p>A mensagem chega pronta no meu WhatsApp e eu confirmo com você.</p></div></div>
   </div>
+  <div class="ctas" style="margin-top:30px"><button class="btn dark" id="bAgendar3" type="button">Escolher dia e horário</button></div>
 </div></section>
 
 
@@ -767,6 +771,15 @@ const PROMO = DADOS.promo || null;
 const promoAtiva = (()=>{ if (!PROMO) return false; const n = agoraLocal(); const hoje = n.y+'-'+String(n.m).padStart(2,'0')+'-'+String(n.d).padStart(2,'0'); return hoje <= PROMO.ate; })();
 // acabou a promoção: o preço volta sozinho ao valor normal
 DADOS.grupos.forEach(g=>g.itens.forEach(x=>{ if (x.normal && !promoAtiva){ x.preco = x.normal; } if (!promoAtiva || !(x.normal > x.preco)) x.normal = null; }));
+// nome que a cliente entende (o nome técnico continua no pedido do WhatsApp e na ficha da joia)
+const NOMES = {"Labret Cluster Titânio Zircônia Cravejada": "Arco de pedrinhas", "Labret Titânio 3 Pedras Zircônia Cravejada": "3 pedrinhas brilhantes", "Ponto de Luz Push Pin": "Ponto de luz · encaixe por pressão", "Ponto de Luz Rosca Interna": "Ponto de luz · encaixe por rosca", "Labret Titânio 5 Zircônias": "Fileira de 5 pedrinhas", "Labret Titânio Abelha": "Abelhinha", "Labret Titânio Borboleta Zircônia Cravejada": "Borboleta de pedrinhas", "Labret Titânio Cluster 3 Flores Zircônia Cravejada": "3 florzinhas de pedrinhas", "Labret Titânio Cluster Zircônia": "Leque de pedrinhas", "Labret Titânio Cluster Zircônias": "Asa de pedrinhas", "Labret Titânio Com Pingente": "Pedrinha com estrela pendurada", "Labret Titânio Coração Com Pingente": "Coração com pedrinha pendurada", "Labret Titânio Coração Vazado Zircônia Cravejada": "Coração vazado com pedrinhas", "Labret Titânio Coroa": "Coroa", "Labret Titânio Espada": "Espada", "Labret Titânio Estrela Com 8 Pontas": "Estrela de 8 pontas", "Labret Titânio Fantasminha": "Fantasminha", "Labret Titânio Flor De Lotus Zircônia": "Flor de lótus com pedrinha", "Labret Titânio Flor Vazado Zircônia": "Flor vazada com pedra", "Labret Titânio Flor Zircônia Cravejada": "Flor de pedrinhas", "Labret Titânio Folhas": "Folhinhas", "Labret Titânio Galho": "Galho de folhinhas", "Labret Titânio Galho Zircônia": "Galho com pedrinhas", "Labret Titânio Gato": "Gatinho", "Labret Titânio Laço": "Laço", "Labret Titânio Libélula": "Libélula de asas brilhantes", "Labret Titânio Libélula Zircônia": "Libélula com pedrinhas", "Labret Titânio Lua Com Estrela": "Lua com estrela", "Labret Titânio Lua Detalhada": "Lua com relevo", "Labret Titânio Lua Detalhado": "Lua raiada", "Labret Titânio Lua Zircônia": "Lua com pedrinha", "Labret Titânio Lua Zircônia Rosca Interna": "Lua com ponto de luz", "Labret Titânio Lírio Zircônia Cravejada": "Lírio de pedrinhas", "Labret Titânio Mini Coração Vazado Zircônia Cravejada": "Mini coração de pedrinhas", "Labret Titânio Mini Flor Zircônia Cravejada": "Mini flor de pedrinhas", "Labret Titânio Olho Zircônia": "Olho com pedrinha", "Labret Titânio Raio": "Raio", "Labret Titânio Sorvete": "Sorvete", "Labret Titânio Spike Zircônia Cravejada": "Arco de pontinhas e pedrinhas", "Labret Titânio Tartaruga Com Zircônia Cravejada": "Tartaruga com pedra", "Labret Titânio Trevo 4 Folhas": "Trevo de 4 folhas", "Labret Titânio Trio Zircônia": "Trio de pedrinhas", "Labret Titânio Zircônia Cravejada Coração": "Coração de pedra", "Labret Titânio Zircônia Cravejada Curvo": "Curva de folhinhas brilhantes", "Labret em Titânio Cravejado Com Pingente de Zircônia": "Pedrinhas com pingente", "Labret em Titânio Flores Cravejada de Zircônia": "Fileira de florzinhas", "Argola Segmentada Titânio Lisa": "Argolinha lisa", "Argola Segmento Articulado Titânio Zircônia": "Argolinha com fileira de pedrinhas", "Argola Titânio Detalhe Zircônia": "Argolinha com pedrinhas na frente", "Argola Titânio Segmentada Dupla Zircônia": "Argolinha dupla com pedrinhas", "Argola Titânio Segmento Articulado 2 Fileira Liso": "Argolinha dupla lisa", "Argola Titânio Segmento Articulado 3 Flores Zircônia Cravejada": "Argolinha com 3 florzinhas", "Argola Titânio Segmento Articulado Zircônias Cravejadas": "Argolinha com pedrinhas na base", "Argola Titânio Segmento Articulado Zircônia Cravejada": "Argolinha com pedrinhas em volta", "Argola Titânio Zircônia Coração Cravejada": "Argolinha com coração e pedrinhas", "Argola Titânio Zircônia Cravejada": "Argolinha com pedras grandes", "Argola Titânio 5 Pedras Zircônia Cravejada": "Argolinha com 5 pedrinhas", "Argola Titânio Detalhe Lateral": "Argolinha com detalhe lateral", "Meia Argola Titânio Segmento Articulado Zircônia": "Meia argola com pedrinhas", "Piercing de Umbigo Clique Titânio Liso": "Argola de umbigo lisa", "Barbell Curvo Titânio Rosca Interna Lapidada": "Barrinha curva com bolinhas", "Ferradura Titânio Zircônia Cravejada Redonda": "Ferradura com 2 pedras", "Minibarbell Curvo Titânio Flor 9 Zircônias": "Barrinha curva com florzinha", "Minibarbell Titânio Zircônia Quadrada": "Barrinha com pedra quadrada", "Piercing de Umbigo Titânio Duplo Zircônia": "Umbigo com 2 pedras", "Piercing de Umbigo Titânio Ponto de Luz Zircônia": "Umbigo ponto de luz", "Labret Titânio Curvo Zircônia Cravejada": "Arco fino de pedrinhas", "Labret Titânio Flor Zircônia": "Florzinha com pedrinhas", "Labret Titânio Ponto De Luz Zircônia Com Ponta": "Ponto de luz clássico", "Banana Titânio 2 Pedras Coração Zircônia": "Umbigo com pedra de coração"};
+const nomeC = g=> NOMES[g.nome] || g.nome;
+const nomeWA = g=> NOMES[g.nome] ? `${NOMES[g.nome]} [${g.nome}]` : g.nome;
+const corC = c=> String(c||'').replace(/Natural/g, 'Prateado').replace(/natural/g, 'prateado');
+// onde a joia vai: umbigo pelo nome; nariz só os modelos simples; o resto é orelha
+const ehUmbigo = g=> /umbigo|^banana/i.test(g.nome);
+const ehNariz = g=> /ponto de luz/i.test(g.nome) && !ehUmbigo(g) || /^Argola Segmentada Titânio Lisa$/i.test(g.nome);
+const FILTROS = [['Todas','Todas',()=>true],['Orelha','Orelha',g=>!ehUmbigo(g)],['Nariz','Nariz',ehNariz],['Umbigo','Umbigo',ehUmbigo],['Argolinhas','Argolinhas',g=>/argola/i.test(g.nome) && !ehUmbigo(g)]];
 const porId = {}; DADOS.grupos.forEach(g=>g.itens.forEach(x=>{ porId[x.id] = {...x, g}; }));
 let toastT; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2000); }
 const linkWA = txt => WA ? `https://wa.me/${WA}?text=${encodeURIComponent(txt)}` : '';
@@ -786,8 +799,8 @@ const ajustaPerf = ()=>{ perfQ = Math.max(0, Math.min(perfQ, nJoias())); try { l
 const totalGeral = ()=> total() + perfQ*PERF.preco;
 const precoPerfHTML = ()=> (PERF.de>PERF.preco?`<s>${brl(PERF.de)}</s>`:'') + brl(PERF.preco);
 const nbr = v=>String(v).replace('.', ',');
-const descCli = x=> x.g.porCor ? `${x.cor}${x.medida?' · '+x.medida:''}` : x.g.var ? `${x.cor} · pedra tamanho ${nbr(x.pedra)}` : `${x.g.cor}${x.medida?' · '+x.medida:''}`;
-const linhasCart = ()=> cart.map(c=>{ const x = porId[c.id]; return `• ${c.q}× ${x.g.nome} — ` + (x.g.porCor ? `${x.cor}${x.medida?' '+x.medida:''}` : x.g.var ? `${x.cor}, pedra tamanho ${nbr(x.pedra)} (${x.medida})` : `${x.g.cor}${x.medida?' '+x.medida:''}`) + ` (${brl(x.preco)})`; })
+const descCli = x=> corC(x.g.porCor ? `${x.cor}${x.medida?' · '+x.medida:''}` : x.g.var ? `${x.cor} · pedra tamanho ${nbr(x.pedra)}` : `${x.g.cor}${x.medida?' · '+x.medida:''}`);
+const linhasCart = ()=> cart.map(c=>{ const x = porId[c.id]; return `• ${c.q}× ${nomeWA(x.g)} — ` + (x.g.porCor ? `${x.cor}${x.medida?' '+x.medida:''}` : x.g.var ? `${x.cor}, pedra tamanho ${nbr(x.pedra)} (${x.medida})` : `${x.g.cor}${x.medida?' '+x.medida:''}`) + ` (${brl(x.preco)})`; })
   .concat(perfQ ? [`• ${perfQ}× Perfuração (${brl(PERF.preco)}${PERF.de>PERF.preco?', promoção de '+brl(PERF.de):''})`] : []);
 
 const CARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.6 8H6.1"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg>';
@@ -797,15 +810,15 @@ const vendaveis = g=>{ let l = g.itens.filter(x=>!indisp(x)); if (!l.length) l =
 function pctOff(g){ if (!vendaveis(g)) return 0; const mn = vendaveis(g).reduce((a,x)=>x.preco<a.preco?x:a, g.itens[0]); return mn.normal ? Math.round((1 - mn.preco/mn.normal)*100) : 0; }
 function precoGrupo(g){ const its = vendaveis(g); if (!its) return '<small>preço em breve</small>'; if (its.every(x=>x.esgot && !x.def)) return '<small>sob encomenda</small>'; const mn = its.reduce((a,x)=>x.preco<a.preco?x:a, its[0]); const igual = its.every(x=>x.preco===mn.preco); const de = mn.normal ? `<span class="de">${brl(mn.normal)}</span>` : ''; return de + (igual ? brl(mn.preco) : `<small>a partir de</small>${brl(mn.preco)}`); }
 function render(){
-  const cats = ['Todas','Labret','Argola','Barbell'].filter(c=>c==='Todas'||DADOS.grupos.some(g=>g.cat===c));
-  const cores = [['','Todas as cores'],['Dourado','Dourado'],['Natural','Natural']];
-  $('#bar').innerHTML = cats.map(c=>`<button class="chip ${filtro.cat===c?'on':''}" data-cat="${c}">${c==='Todas'?'Todas':c+'s'}</button>`).join('') +
+  const cats = FILTROS.filter(f=>DADOS.grupos.some(f[2]));
+  const cores = [['','Todas as cores'],['Dourado','Dourado'],['Natural','Prateado']];
+  $('#bar').innerHTML = cats.map(([c,l])=>`<button class="chip ${filtro.cat===c?'on':''}" data-cat="${c}">${l}</button>`).join('') +
     '<span class="sep"></span>' + cores.map(([v,l])=>`<button class="chip ${filtro.cor===v?'on':''}" data-cor="${v}">${l}</button>`).join('');
-  vis = DADOS.grupos.filter(g=>(filtro.cat==='Todas'||g.cat===filtro.cat) && (!filtro.cor || g.cor.toLowerCase().includes(filtro.cor.toLowerCase())));
+  vis = DADOS.grupos.filter(g=>(FILTROS.find(f=>f[0]===filtro.cat)||FILTROS[0])[2](g) && (!filtro.cor || g.cor.toLowerCase().includes(filtro.cor.toLowerCase())));
   $('#grid').innerHTML = vis.length ? vis.slice(0,lim).map((g,i)=>{ const n = g.itens.reduce((a,x)=>a+noCart(x.id),0);
     const med = g.itens.filter(x=>x.medida).length;
-    return `<div class="card" role="button" tabindex="0" data-g="${i}" aria-label="${esc(g.nome)} ${esc(g.cor)}"><div class="vf">${g.breve?'<span class="selo-off selo-breve">Em breve</span>':g.esgot?'<span class="selo-off selo-breve selo-esg">Sem estoque</span>':pctOff(g)>0?`<span class="selo-off">${pctOff(g)}% OFF</span>`:''}${g.breve||g.esgot?'':`<span class="add" aria-hidden="true">${CARR}${n?`<span class="qn">${n}</span>`:''}</span>`}<img src="${foto(g.foto)}" alt="${esc(g.nome)}" loading="lazy"></div>
-    <div class="vb"><div class="vn">${esc(g.nome)}<span class="vc">${g.porCor ? esc(g.cor)+(new Set(g.itens.map(x=>x.pedra)).size>1?' · '+new Set(g.itens.map(x=>x.pedra)).size+' medidas':'') : g.var ? esc(g.cor)+' · '+new Set(g.itens.map(x=>x.pedra)).size+' tamanhos' : esc(g.cor)+(med>1?' · '+med+' medidas':'')}</span></div><div class="vp">${precoGrupo(g)}</div></div></div>`; }).join('')
+    return `<div class="card" role="button" tabindex="0" data-g="${i}" aria-label="${esc(nomeC(g))} ${esc(corC(g.cor))}"><div class="vf">${g.breve?'<span class="selo-off selo-breve">Em breve</span>':g.esgot?'<span class="selo-off selo-breve selo-esg">Sem estoque</span>':pctOff(g)>0?`<span class="selo-off">${pctOff(g)}% OFF</span>`:''}${g.breve||g.esgot?'':`<span class="add" aria-hidden="true">${CARR}${n?`<span class="qn">${n}</span>`:''}</span>`}<img src="${foto(g.foto)}" alt="${esc(nomeC(g))}" loading="lazy"></div>
+    <div class="vb"><div class="vn">${esc(nomeC(g))}<span class="vc">${g.porCor ? esc(corC(g.cor))+(new Set(g.itens.map(x=>x.pedra)).size>1?' · '+new Set(g.itens.map(x=>x.pedra)).size+' medidas':'') : g.var ? esc(corC(g.cor))+' · '+new Set(g.itens.map(x=>x.pedra)).size+' tamanhos' : esc(corC(g.cor))+(med>1?' · '+med+' medidas':'')}</span></div><div class="vp">${precoGrupo(g)}</div></div></div>`; }).join('')
     : '<div class="empty">Nenhuma joia com esse filtro.</div>';
   const resta = vis.length - lim, mw = $('#maisWrap');
   mw.classList.toggle('on', resta > 0);
@@ -834,11 +847,11 @@ function abrirJoia(g, idPref){
   pj = {g, sel:null, i:0};
   const fs = fotosDe(g);
   $('#pjMain').classList.remove('zoom');
-  $('#pjMain').innerHTML = fs.map((u,k)=>`<div class="sl"><img src="${esc(u)}" alt="${esc(g.nome)} – foto ${k+1}" ${k?'loading="lazy"':''}></div>`).join('');
+  $('#pjMain').innerHTML = fs.map((u,k)=>`<div class="sl"><img src="${esc(u)}" alt="${esc(nomeC(g))}, foto ${k+1}" ${k?'loading="lazy"':''}></div>`).join('');
   $('#pjThumbs').innerHTML = fs.length>1 ? fs.map((u,k)=>`<button type="button" data-k="${k}" class="${k?'':'on'}" aria-label="Foto ${k+1}"><img src="${esc(u)}" alt=""></button>`).join('') : '';
   const reserva = foto(g.foto); $$('#pjMain img, #pjThumbs img').forEach(im=>im.addEventListener('error', ()=>{ if (reserva && im.src!==reserva) im.src = reserva; }, {once:true}));
   $('#pjE').hidden = $('#pjD').hidden = fs.length<2;
-  $('#pjCor').textContent = g.cor; $('#pjNome').textContent = g.nome;
+  $('#pjCor').textContent = corC(g.cor); $('#pjNome').textContent = nomeC(g);
   $('#pjDesc').textContent = g.desc||''; $('#pjDesc').hidden = !g.desc;
   const livres = g.itens.filter(x=>x.max-noCart(x.id)>0);
   pj.sel = (idPref && porId[idPref] && porId[idPref].g===g) ? idPref : (livres[0]||g.itens[0]).id;
@@ -862,10 +875,10 @@ function pintaVar(){
   const g = pj.g, cores = [...new Set(g.itens.map(x=>x.cor))], peds = [...new Set(g.itens.map(x=>x.pedra))];
   const tem = (c,p)=> g.itens.some(x=>x.cor===c && (p==null || x.pedra===p) && (g.porCor || livreDe(x)>0));   // porCor: cor sem estoque continua clicável (encomenda)
   $('#pjTamBox').hidden = g.porCor && peds.length<2; $('#pjTamLbl').textContent = g.porCor ? 'Medida' : 'Tamanho da pedra';
-  $('#pjCores').innerHTML = cores.map(c=>`<button type="button" data-c="${esc(c)}" class="${c===pj.cor?'on':''}" ${tem(c)?'':'disabled'}>${esc(c)}</button>`).join('');
+  $('#pjCores').innerHTML = cores.map(c=>`<button type="button" data-c="${esc(c)}" class="${c===pj.cor?'on':''}" ${tem(c)?'':'disabled'}>${esc(corC(c))}</button>`).join('');
   $('#pjTams').innerHTML = peds.map(p=>{ const x = g.itens.find(y=>y.pedra===p);
     return `<button type="button" data-p="${esc(p)}" class="${p===pj.ped?'on':''}" ${tem(pj.cor,p)?'':'disabled'}><span>${g.porCor ? esc(p) : 'Tamanho '+esc(nbr(p))}</span>${x.pedraTxt?`<small>${esc(x.pedraTxt)}</small>`:''}</button>`; }).join('');
-  $('#pjCor').textContent = pj.cor;
+  $('#pjCor').textContent = corC(pj.cor);
 }
 function pintaSel(){
   const x = porId[pj.sel]; if (!x) return;
@@ -874,15 +887,16 @@ function pintaSel(){
   const off = x.normal ? Math.round((1-x.preco/x.normal)*100) : 0;
   $('#pjPreco').innerHTML = x.breve && !x.def ? '<span class="breve-tx">Preço em breve</span>' : x.esgot && !x.def ? '<span class="breve-tx">Preço sob consulta</span>' : (x.normal?`<s>${brl(x.normal)}</s>`:'') + brl(x.preco) + (off>0?`<span class="off">${off}% OFF</span>`:'');
   $('#pjPerfBox').hidden = !!indisp(x); $('#pjReserva').hidden = !indisp(x);
-  const qual = `*${pj.g.nome}* (${x.cor||pj.g.cor}${x.medida?' '+x.medida:''})`;
+  const qual = `*${nomeWA(pj.g)}* (${x.cor||pj.g.cor}${x.medida?' '+x.medida:''})`;
   if (x.breve){ $('#pjReserva').href = linkWA(`Oi Thiago! Vi no site a joia ${qual} que está chegando. Quero reservar!`); $('#pjReserva').textContent = 'Quero reservar pelo WhatsApp'; }
   else if (x.esgot){ $('#pjReserva').href = linkWA(`Oi Thiago! Vi no site a joia ${qual} que está sem estoque. Consegue encomendar pra mim?`); $('#pjReserva').textContent = 'Encomendar pelo WhatsApp'; }
   const livre = x.max - noCart(x.id);
   const f = pj.g.ficha||{}, dour = /dourad/i.test(pj.g.cor);
   const lin = [['Material','Titânio grau cirúrgico (G23)'],
-    ['Cor', /dourad/i.test(x.cor||pj.g.cor) ? 'Dourado' : /natural/i.test(x.cor||pj.g.cor) ? 'Prata (cor natural do titânio)' : (x.cor||pj.g.cor)],
+    ['Cor', /dourad/i.test(x.cor||pj.g.cor) ? 'Dourado' : /natural/i.test(x.cor||pj.g.cor) ? 'Prateado (cor natural do titânio)' : (x.cor||pj.g.cor)],
     f.pedra && ['Pedra', f.pedra.replace(' cravejada', ' (cravejada)')],
-    f.topo && ['Tamanho do enfeite', f.topo]].filter(Boolean);
+    f.topo && ['Tamanho do enfeite', f.topo],
+    NOMES[pj.g.nome] && ['Nome técnico', pj.g.nome]].filter(Boolean);
   $('#pjFicha').innerHTML = lin.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   $('#pjAdd').disabled = livre<=0; $('#pjAdd').textContent = x.breve ? 'Chegando em breve' : x.esgot ? 'Sem estoque' : livre<=0 ? 'Já está no carrinho' : 'Adicionar ao carrinho';
 }
@@ -909,8 +923,8 @@ $('#medList').addEventListener('click', e=>{ const m = e.target.closest('[data-m
 
 function renderCart(){
   $('#cList').innerHTML = cart.length ? cart.map(c=>{ const x = porId[c.id];
-    return `<div class="c-item" data-cid="${esc(c.id)}"><button type="button" class="c-ver" data-ver="${esc(c.id)}" aria-label="Ver fotos de ${esc(x.g.nome)}"><img src="${foto(x.foto||x.g.foto)}" alt=""><span aria-hidden="true">⤢</span></button>
-      <div><button type="button" class="vn c-vn" data-ver="${esc(c.id)}">${esc(x.g.nome)}</button><div class="orig">${esc(descCli(x))} · ${brl(x.preco)}</div><button type="button" class="c-fotos" data-ver="${esc(c.id)}">Ver fotos</button></div>
+    return `<div class="c-item" data-cid="${esc(c.id)}"><button type="button" class="c-ver" data-ver="${esc(c.id)}" aria-label="Ver fotos de ${esc(nomeC(x.g))}"><img src="${foto(x.foto||x.g.foto)}" alt=""><span aria-hidden="true">⤢</span></button>
+      <div><button type="button" class="vn c-vn" data-ver="${esc(c.id)}">${esc(nomeC(x.g))}</button><div class="orig">${esc(descCli(x))} · ${brl(x.preco)}</div><button type="button" class="c-fotos" data-ver="${esc(c.id)}">Ver fotos</button></div>
       <div class="c-right"><div class="qty"><button type="button" data-cq="-1" aria-label="Tirar 1">−</button><span>${c.q}</span><button type="button" data-cq="1" aria-label="Colocar 1">+</button></div><span class="money">${brl(c.q*x.preco)}</span></div></div>`; }).join('')
     : '<div class="c-empty">Seu carrinho está vazio.</div>';
   ajustaPerf();
@@ -1078,10 +1092,11 @@ if (PIX){ $('#pixQr').innerHTML = PIX.svg; $('#pixCod').value = PIX.codigo; $('#
 } else { $('#aSinalPix').textContent = 'Depois de marcar, eu te mando a chave Pix do sinal no WhatsApp'; }
 $('#bAgendar').addEventListener('click', abrirAgenda);
 $('#bAgendar2').addEventListener('click', abrirAgenda);
+$('#bAgendar3').addEventListener('click', abrirAgenda);
+$('#bAgendarTopo').addEventListener('click', e=>{ e.preventDefault(); abrirAgenda(); });
 
 // ---------- WhatsApp e horários de atendimento ----------
 const msgGeral = '💬 *CONTATO PELA VITRINE*\n\nOi Thiago! Vim pela sua vitrine de joias.';
-if (WA) $('#bFoto').href = linkWA('📸 *FOTO DA ORELHA*\n\nOi Thiago! Quero saber qual furo combina comigo. Vou te mandar a foto da minha orelha.'); else $('#bFoto').hidden = true;
 if (WA){ ['#bWhats','#bWhats2','#bWhats3','#fWhats','#waFloat'].forEach(id=>{ $(id).href = linkWA(msgGeral); }); }
 else { $('#bWhats').hidden = true; $('#waFloat').hidden = true; $('#bAgendar').hidden = true; }
 if (AG.texto) $('#horas').textContent = 'Atendimento: ' + AG.texto; else (function(){
